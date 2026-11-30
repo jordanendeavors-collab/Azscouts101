@@ -20,7 +20,8 @@ button{font:inherit}
 
 /* gate */
 #gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(170deg,#1A2332 0%,#0D1520 45%,#5D4037 120%)}
-.gate-box{background:rgba(26,35,50,.96);border:2px solid var(--gold-dark);border-radius:20px;padding:36px 24px;max-width:380px;width:100%;text-align:center;color:#FFF8E7;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.gate-banner{display:block;width:100%;height:auto;border-radius:12px;border:2px solid var(--gold);margin:0 auto 18px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.gate-box{background:rgba(26,35,50,.96);border:2px solid var(--gold-dark);border-radius:20px;padding:24px 20px 30px;max-width:440px;width:100%;text-align:center;color:#FFF8E7;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .badge{width:90px;height:90px;border-radius:50%;border:4px solid var(--gold);background:#1A2332;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:44px}
 .gate-box h1,.hero h1{font-family:'Permanent Marker',cursive;color:var(--gold);letter-spacing:2px;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
 .gate-box h1{font-size:1.9em}
@@ -109,7 +110,8 @@ footer a{text-decoration:none}
 <!-- ===== GATE ===== -->
 <div id="gate">
   <div class="gate-box">
-    <div class="badge" id="gateBadge">🎄</div>
+    <img class="gate-banner" src="/img/pack101-banner.jpg" alt="Cub Scout Pack 101, Back to Basics" width="1200" height="408">
+    <div class="badge" id="gateBadge" style="display:none">🎄</div>
     <h1>WOLFPACK 101</h1>
     <h2 id="gateTitle">Holiday Events</h2>
     <div class="gate-sub">Pack 101 • Gilbert, AZ • Families Only</div>

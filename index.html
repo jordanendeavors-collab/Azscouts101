@@ -15,7 +15,8 @@ body{font-family:'Merriweather',Georgia,serif;background:var(--navy);color:var(-
 #loginScreen::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 400px at 30% 20%,rgba(212,160,23,0.06) 0%,transparent 70%),radial-gradient(ellipse 500px 500px at 70% 80%,rgba(93,64,55,0.1) 0%,transparent 70%);pointer-events:none}
 #loginScreen::after{content:'';position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 15%,rgba(255,255,255,0.4) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 45% 10%,rgba(255,255,255,0.5) 0%,transparent 100%),radial-gradient(1px 1px at 75% 20%,rgba(255,255,255,0.35) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 85% 55%,rgba(255,255,255,0.4) 0%,transparent 100%),radial-gradient(1px 1px at 15% 70%,rgba(255,255,255,0.3) 0%,transparent 100%),radial-gradient(1px 1px at 90% 75%,rgba(255,255,255,0.35) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 30% 90%,rgba(255,255,255,0.4) 0%,transparent 100%);pointer-events:none;animation:twinkle 4s ease-in-out infinite alternate}
 @keyframes twinkle{0%{opacity:.6}100%{opacity:1}}
-.login-box{background:rgba(26,35,50,0.95);border:2px solid var(--gold-dark);border-radius:20px;padding:40px 28px;max-width:380px;width:100%;text-align:center;position:relative;z-index:1;box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(212,160,23,0.08)}
+.login-banner{display:block;width:100%;height:auto;border-radius:12px;border:2px solid var(--gold);margin:0 auto 18px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.login-box{background:rgba(26,35,50,0.95);border:2px solid var(--gold-dark);border-radius:20px;padding:24px 20px 32px;max-width:440px;width:100%;text-align:center;position:relative;z-index:1;box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(212,160,23,0.08)}
 .login-badge{width:100px;height:100px;border-radius:50%;border:4px solid var(--gold);background:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:50px;box-shadow:0 0 30px rgba(212,160,23,0.25)}
 .login-box h1{font-family:'Permanent Marker',cursive;font-size:2em;color:var(--gold);text-shadow:2px 2px 0 rgba(0,0,0,0.5);letter-spacing:2px;margin-bottom:4px}
 .login-box h2{font-family:'Oswald',sans-serif;font-weight:400;font-size:.85em;color:var(--cream);opacity:.6;text-transform:uppercase;letter-spacing:3px;margin-bottom:6px}
@@ -152,7 +153,7 @@ body{font-family:'Merriweather',Georgia,serif;background:var(--navy);color:var(-
 <!-- ===== LOGIN ===== -->
 <div id="loginScreen">
   <div class="login-box">
-    <div class="login-badge">🐺</div>
+    <img class="login-banner" src="/img/pack101-banner.jpg" alt="Cub Scout Pack 101, Back to Basics" width="1200" height="408">
     <h1>WOLFPACK 101</h1>
     <h2>Adventure Hub</h2>
     <div class="login-sub">Pack 101 • Gilbert, AZ • Authorized Access</div>
