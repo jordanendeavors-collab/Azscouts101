@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Wolfpack 101 | Holiday Events</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Merriweather:wght@400;700&family=Permanent+Marker&display=swap');
+:root{--gold:#D4A017;--gold-light:#F0C040;--gold-dark:#A07810;--red:#C0392B;--green:#27AE60;--brown:#5D4037;
+  --bg:#1A2332;--card:#243044;--ink:#FFF8E7;--muted:rgba(255,248,231,.65);--line:rgba(212,160,23,.22);--field:rgba(255,255,255,.06);--accent:#F0C040}
+:root[data-theme="light"]{--bg:#FFF8E7;--card:#FFFFFF;--ink:#1A2332;--muted:#4A5568;--line:rgba(160,120,16,.35);--field:#FFFDF6;--accent:#8A6508}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#FFF8E7;--card:#FFFFFF;--ink:#1A2332;--muted:#4A5568;--line:rgba(160,120,16,.35);--field:#FFFDF6;--accent:#8A6508}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Merriweather',Georgia,serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;line-height:1.5}
+a{color:var(--accent)}
+button{font:inherit}
+.osw{font-family:'Oswald',sans-serif}
+
+/* gate */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(170deg,#1A2332 0%,#0D1520 45%,#5D4037 120%)}
+.gate-box{background:rgba(26,35,50,.96);border:2px solid var(--gold-dark);border-radius:20px;padding:36px 24px;max-width:380px;width:100%;text-align:center;color:#FFF8E7;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.badge{width:90px;height:90px;border-radius:50%;border:4px solid var(--gold);background:#1A2332;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:44px}
+.gate-box h1,.hero h1{font-family:'Permanent Marker',cursive;color:var(--gold);letter-spacing:2px;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.gate-box h1{font-size:1.9em}
+.gate-box h2{font-family:'Oswald',sans-serif;font-weight:400;font-size:.85em;opacity:.7;text-transform:uppercase;letter-spacing:3px}
+.gate-sub{font-family:'Oswald',sans-serif;font-size:.78em;opacity:.55;margin:6px 0 22px;letter-spacing:1px}
+.gate-box label{display:block;text-align:left;font-family:'Oswald',sans-serif;font-size:.75em;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:6px}
+.gate-box input{width:100%;padding:14px 16px;background:rgba(255,255,255,.06);border:2px solid rgba(212,160,23,.3);border-radius:10px;color:#FFF8E7;font-size:1em;outline:none}
+.gate-box input:focus{border-color:var(--gold)}
+.btn-gold{width:100%;margin-top:14px;padding:15px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));border:none;border-radius:12px;color:#1A2332;font-family:'Oswald',sans-serif;font-size:1.05em;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+.gate-err{display:none;margin-top:12px;font-family:'Oswald',sans-serif;font-size:.82em;color:#E74C3C;background:rgba(192,57,43,.15);border:1px solid var(--red);border-radius:8px;padding:9px}
+.gate-switch{margin-top:18px;font-family:'Oswald',sans-serif;font-size:.75em;letter-spacing:1px}
+.gate-switch a{color:var(--gold-light);text-decoration:none}
+
+/* app */
+#app{display:none}
+.hero{background:linear-gradient(170deg,#1A2332 0%,#243044 40%,#5D4037 100%);padding:20px 16px 18px;text-align:center;border-bottom:4px solid var(--gold);color:#FFF8E7;position:relative}
+.hero h1{font-size:2em}
+.hero .sub{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:.85em;opacity:.85}
+.hero .pack{font-family:'Oswald',sans-serif;font-size:.75em;color:var(--gold-light);margin-top:4px}
+.mode-pill{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:20px;font-family:'Oswald',sans-serif;font-size:.7em;letter-spacing:2px;text-transform:uppercase;background:rgba(212,160,23,.18);border:1px solid var(--gold)}
+.top-btns{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.icon-btn{background:rgba(0,0,0,.25);border:1px solid rgba(212,160,23,.4);color:#FFF8E7;border-radius:10px;padding:6px 9px;cursor:pointer;font-size:.95em;min-width:40px;min-height:40px}
+nav.jump{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav.jump::-webkit-scrollbar{display:none}
+nav.jump a{flex:0 0 auto;text-decoration:none;font-family:'Oswald',sans-serif;font-size:.8em;letter-spacing:1px;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:7px 12px;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:16px}
+.sec-title{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-size:1em;margin:18px 0 10px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.note{font-size:.8em;color:var(--muted)}
+.banner{background:rgba(212,160,23,.12);border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:.8em;margin-bottom:12px}
+
+/* calendar grid */
+.cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cal h3{font-family:'Permanent Marker',cursive;color:var(--accent);text-align:center;font-size:1.15em;margin-bottom:8px;font-weight:400}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{font-family:'Oswald',sans-serif;font-size:.68em;text-align:center;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.day{min-height:48px;border-radius:8px;border:1px solid transparent;padding:3px;font-family:'Oswald',sans-serif;font-size:.8em;position:relative;color:var(--ink);text-decoration:none;display:block}
+.day.out{opacity:.35}
+.day.has{border-color:var(--gold);background:rgba(212,160,23,.12);cursor:pointer}
+.day.today{outline:2px solid var(--green)}
+.day .em{display:block;font-size:1.15em;text-align:center;line-height:1.2}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:.72em;color:var(--muted);font-family:'Oswald',sans-serif}
+
+/* event cards */
+.ev{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:0 14px 14px 0;padding:14px;margin-bottom:14px;scroll-margin-top:60px}
+.ev.cancel{border-left-color:var(--muted);opacity:.85}
+.ev-date{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:.78em;color:var(--accent)}
+.ev h3{font-family:'Permanent Marker',cursive;font-weight:400;font-size:1.25em;margin:2px 0 8px;line-height:1.25}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.84em;margin-bottom:8px}
+.facts dt{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:.85em;color:var(--muted);padding-top:2px}
+.tbd{display:inline-block;background:rgba(192,57,43,.15);color:#E74C3C;border:1px solid rgba(192,57,43,.5);border-radius:6px;padding:0 6px;font-family:'Oswald',sans-serif;font-size:.85em;letter-spacing:1px}
+.ev h4{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:.8em;color:var(--accent);margin:10px 0 4px}
+.ev ul{padding-left:20px;font-size:.84em}
+.ev ul li{margin-bottom:3px}
+.ev p{font-size:.84em;margin-bottom:6px}
+.heads{background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.45);border-radius:8px;padding:8px 10px;font-size:.8em;margin:8px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.act{flex:1 1 140px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--gold);background:rgba(212,160,23,.1);color:var(--ink);text-decoration:none;font-family:'Oswald',sans-serif;font-size:.82em;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.act.primary{background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#1A2332;border:none;font-weight:600}
+.mapwrap{margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid var(--line);display:none}
+.mapwrap.open{display:block}
+.mapwrap iframe{width:100%;height:240px;border:0;display:block}
+.src{font-size:.7em;color:var(--muted);margin-top:8px}
+
+/* leader editor */
+.lead-only{display:none}
+body.leader .lead-only{display:block}
+body.leader .acts .lead-only{display:flex}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.panel h4{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);font-size:.85em;margin-bottom:8px}
+.lb{display:block;width:100%;min-height:44px;padding:10px 14px;background:rgba(212,160,23,.08);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:'Oswald',sans-serif;font-size:.85em;text-align:left;cursor:pointer;margin-bottom:6px}
+.lb.dng{border-color:rgba(192,57,43,.5);color:#E74C3C}
+.edit-form{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.edit-form.open{display:block}
+.edit-form label{display:block;font-family:'Oswald',sans-serif;font-size:.72em;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:8px 0 3px}
+.edit-form input,.edit-form textarea,.edit-form select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-family:inherit;font-size:.9em}
+.edit-form textarea{min-height:70px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1A2332;color:#FFF8E7;border:1px solid var(--gold);border-radius:10px;padding:10px 16px;font-family:'Oswald',sans-serif;font-size:.85em;display:none;z-index:999;max-width:90vw}
+footer{border-top:2px solid var(--line);padding:18px 16px;text-align:center;font-family:'Oswald',sans-serif;font-size:.7em;color:var(--muted);text-transform:uppercase;letter-spacing:1px;line-height:1.8}
+footer a{text-decoration:none}
+@media print{#gate,nav.jump,.top-btns,.acts,.lead-only,.mapwrap{display:none!important}#app{display:block!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== GATE ===== -->
+<div id="gate">
+  <div class="gate-box">
+    <div class="badge" id="gateBadge">🎄</div>
+    <h1>WOLFPACK 101</h1>
+    <h2 id="gateTitle">Holiday Events</h2>
+    <div class="gate-sub">Pack 101 • Gilbert, AZ • Families Only</div>
+    <form id="gateForm" autocomplete="off">
+      <label for="gatePass" id="gateLabel">Family Passcode</label>
+      <input type="password" id="gatePass" placeholder="Enter passcode..." required>
+      <button type="submit" class="btn-gold" id="gateBtn">See the Calendar 🎄</button>
+    </form>
+    <div class="gate-err" id="gateErr">Wrong passcode. Ask your Den Leader.</div>
+    <div class="gate-switch" id="gateSwitch"></div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app">
+  <header class="hero">
+    <div class="top-btns">
+      <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark">🌓</button>
+      <button class="icon-btn" id="lockBtn" aria-label="Lock">🔒</button>
+    </div>
+    <div class="badge" style="width:70px;height:70px;font-size:34px;margin-bottom:8px">🎄</div>
+    <h1>HOLIDAY TRAIL</h1>
+    <div class="sub">Rest of 2026 • Events &amp; Calendar</div>
+    <div class="pack">Pack 101 • Gilbert, AZ</div>
+    <div class="mode-pill" id="modePill">Family View</div>
+  </header>
+
+  <nav class="jump" id="jumpNav"></nav>
+
+  <main>
+    <div class="banner" id="localBanner" style="display:none"></div>
+
+    <!-- LEADER TOOLS -->
+    <section class="lead-only" id="leaderTools">
+      <div class="sec-title">📋 Leader Tools</div>
+      <div class="panel">
+        <h4>Edit the calendar</h4>
+        <p class="note" style="margin-bottom:10px">Tap <b>Edit</b> on any event below, or add a new one. Changes save on <b>this device</b> right away. To update the calendar for every family, tap <b>Download events file</b> and send it to the site owner to upload as <b>events.json</b>.</p>
+        <button class="lb" onclick="addEvent()">➕ Add a new event</button>
+        <button class="lb" onclick="downloadJSON()">💾 Download events file (events.json)</button>
+        <button class="lb" onclick="document.getElementById('importFile').click()">📂 Load an events file</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+        <button class="lb dng" onclick="resetLocal()">↩️ Throw out my edits (back to the published calendar)</button>
+      </div>
+    </section>
+
+    <section id="calendar">
+      <div class="sec-title">📅 Calendar</div>
+      <div class="cal">
+        <h3>December 2026</h3>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend" id="calLegend"></div>
+      </div>
+      <div class="acts" style="margin-top:12px">
+        <button class="act primary" onclick="downloadICS(null)">📥 Add all events to my calendar</button>
+      </div>
+      <p class="note" style="margin-top:8px">All times are Arizona time. iPhone: tap “Add to my calendar.” Android or Google: tap “Google Calendar.”</p>
+    </section>
+
+    <section>
+      <div class="sec-title">🗓️ Events</div>
+      <div id="eventList"></div>
+    </section>
+  </main>
+
+  <footer>
+    Pack 101 • Gilbert, AZ<br>
+    <a href="/">🐺 Back to the Adventure Hub</a><br>
+    Plans can change. Check with your Den Leader before you head out.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ PUBLISHED EVENTS (fallback if events.json can't load) ============ */
+var PUBLISHED = {
+  "version": 1,
+  "updated": "2026-11-30",
+  "events": [
+    {
+      "id": "no-meeting-1130",
+      "emoji": "🦃",
+      "title": "No Meeting — Thanksgiving Week",
+      "date": "2026-11-30", "end_date": "", "start": "", "end": "",
+      "status": "cancelled",
+      "place": "", "address": "", "map_query": "",
+      "cost": "",
+      "summary": "No den meeting Monday, November 30. Enjoy the holiday week with your family.",
+      "details": [], "bring": [], "heads_up": "", "sources": []
+    },
+    {
+      "id": "agritopia-lights-1207",
+      "emoji": "✨",
+      "title": "Agritopia Christmas Lights Hike & Scavenger Hunt",
+      "date": "2026-12-07", "end_date": "", "start": "", "end": "",
+      "status": "on",
+      "place": "Agritopia neighborhood (near Higley Rd & Ray Rd)",
+      "address": "3000 E Ray Rd, Gilbert, AZ 85296",
+      "map_query": "The Farm at Agritopia, 3000 E Ray Rd, Gilbert, AZ 85296",
+      "cost": "Free to walk and view the lights",
+      "summary": "Evening walk through Agritopia's holiday lights with a scavenger hunt along the way.",
+      "details": [
+        "Meeting spot: TBD. The address is The Farm at Agritopia, a landmark for the neighborhood.",
+        "Start time: TBD.",
+        "Agritopia is a neighborhood. Stay on sidewalks, keep voices low, and stay with your adult."
+      ],
+      "bring": ["Flashlight or headlamp", "Water bottle", "Comfortable walking shoes", "Light jacket", "Pencil for the scavenger hunt"],
+      "heads_up": "",
+      "sources": ["Address: Phoenix New Times listing for The Farm at Agritopia (checked Nov 30, 2026)"]
+    },
+    {
+      "id": "fmsc-bear-1212",
+      "emoji": "🍚",
+      "title": "Feed My Starving Children — Bear Den PM Shift",
+      "date": "2026-12-12", "end_date": "", "start": "", "end": "",
+      "status": "on",
+      "place": "Feed My Starving Children (FMSC) Tempe",
+      "address": "1100 W Grove Pkwy, Ste 101, Tempe, AZ 85283",
+      "map_query": "Feed My Starving Children, 1100 W Grove Pkwy Ste 101, Tempe, AZ 85283",
+      "cost": "No cost listed by FMSC",
+      "summary": "Bear den afternoon packing shift. We pack meals that FMSC ships to kids around the world. Shifts run about 2 hours.",
+      "details": [
+        "Shift time: TBD (PM shift).",
+        "No one under 5 in the packing area. Every scout comes with an adult.",
+        "FMSC asks for 1 adult for every 3 scouts in grades 3 to 6.",
+        "Take off all jewelry before packing (FMSC gives you a bag). Hairnets are provided."
+      ],
+      "bring": ["Closed-toe shoes", "Hair tie for long hair", "Leave jewelry at home", "Water bottle for before and after"],
+      "heads_up": "",
+      "sources": ["fmsc.org Tempe location page and volunteering policies (checked Nov 30, 2026)"]
+    },
+    {
+      "id": "christmas-angel-1214",
+      "emoji": "👼",
+      "title": "Christmas Angel Group Shopping",
+      "date": "2026-12-14", "end_date": "", "start": "18:30", "end": "",
+      "status": "on",
+      "place": "SanTan Village — Angel Tree between Puppies N' Love and Vans",
+      "address": "2218 E Williams Field Rd, Gilbert, AZ 85295",
+      "map_query": "SanTan Village, 2218 E Williams Field Rd, Gilbert, AZ 85295",
+      "cost": "Den donation, by family. We use what we collect to pick Angel tag(s).",
+      "summary": "Part of Arizona's Family Christmas Angel with The Salvation Army. As a den we pick Angel tag(s) from the tree, split up, and buy the new clothes and toys on the list that night. The Salvation Army wraps and delivers the gifts.",
+      "details": [
+        "Meet at 6:30 PM at the Angel Tree, between Puppies N' Love and Vans. End time TBD.",
+        "Pick a tag: as a den, we grab Angel tag(s) from the tree.",
+        "Shop and return: split into groups, buy the gifts on the tag, and bring them back to the tree.",
+        "Gifts must be new."
+      ],
+      "bring": ["Your family's donation", "Phone to keep in touch while shopping", "Reusable shopping bag"],
+      "heads_up": "The mall lists Angel Tree hours as 11 AM to 7 PM daily. Tags must be taken by Dec 21 and gifts returned to the tree by Dec 22.",
+      "sources": ["SanTan Village Salvation Army Angel Tree event page (checked Nov 30, 2026)"]
+    },
+    {
+      "id": "hopi-drive-1231",
+      "emoji": "🧦",
+      "title": "Hopi Nation Clothing & Toiletries Drive",
+      "date": "2026-12-01", "end_date": "2026-12-31", "start": "", "end": "",
+      "status": "on",
+      "place": "Partner: Vineyard Community Church of Gilbert",
+      "address": "601 S Cooper Rd, Gilbert, AZ 85233",
+      "map_query": "Vineyard Community Church, 601 S Cooper Rd, Gilbert, AZ 85233",
+      "cost": "Donated items",
+      "summary": "We're partnering with Vineyard Community Church of Gilbert to collect donations for children and families in the Hopi Nation. All donations go to the Hopi Nation in January. Thank you for helping us make a difference and bless families in the Hopi community!",
+      "details": [
+        "Donation deadline: December 31.",
+        "Drop-off: TBD. Ask your Den Leader where to bring items."
+      ],
+      "bring": [
+        "Gently used children's clothing for elementary school-aged kids (clean, good condition, no holes or stains)",
+        "New socks and underwear (new items only, please)",
+        "New toiletries: deodorant, soap, toothpaste and toothbrushes, towels, shampoo and conditioner"
+      ],
+      "heads_up": "",
+      "sources": ["Church address: devout.org and foodpantries.org listings (checked Nov 30, 2026)"]
+    }
+  ]
+};
+
+/* ============ ACCESS ============ */
+function sh(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h&h}return h.toString(36)}
+var FAMILY_HASH='1jizh5', LEADER_HASH='-n7ri4t';
+var WANT_LEADER=/[?&]leader\b/.test(location.search)||/\/leader\/?$/.test(location.pathname);
+var LS={sess:'wp101_events_sess',edits:'wp101_events_edits',theme:'wp101_theme'};
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+
+var role=null;
+(function(){
+  var s=null;try{s=JSON.parse(lsGet(LS.sess))}catch(e){}
+  if(s&&Date.now()-s.ts<30*86400000&&(s.role==='family'||s.role==='leader')){
+    if(!WANT_LEADER||s.role==='leader'){role=s.role}
+  }
+  var gs=document.getElementById('gateSwitch');
+  if(WANT_LEADER){
+    document.getElementById('gateTitle').textContent='Leader Login';
+    document.getElementById('gateLabel').textContent='Leader Passcode';
+    document.getElementById('gateBtn').textContent='Open Leader Tools 📋';
+    document.getElementById('gateBadge').textContent='📋';
+    gs.innerHTML='<a href="/events/">🎄 Family view instead</a>';
+  } else {
+    gs.innerHTML='<a href="/events/leader/">📋 Den Leader login</a>';
+  }
+})();
+
+document.getElementById('gateForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var h=sh(document.getElementById('gatePass').value.trim());
+  var r=null;
+  if(h===LEADER_HASH)r='leader';
+  else if(h===FAMILY_HASH&&!WANT_LEADER)r='family';
+  if(!r){var er=document.getElementById('gateErr');er.style.display='block';er.textContent=WANT_LEADER?'Wrong leader passcode.':'Wrong passcode. Ask your Den Leader.';return}
+  role=r;lsSet(LS.sess,JSON.stringify({role:r,ts:Date.now()}));openApp();
+});
+document.getElementById('lockBtn').onclick=function(){lsDel(LS.sess);location.reload()};
+
+/* ============ THEME ============ */
+(function(){var t=lsGet(LS.theme);if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();
+document.getElementById('themeBtn').onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur)cur=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  var nx=cur==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',nx);lsSet(LS.theme,nx);
+};
+
+/* ============ DATA ============ */
+var DATA=null, USING_LOCAL=false;
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function loadData(cb){
+  var local=null;try{local=JSON.parse(lsGet(LS.edits))}catch(e){}
+  function done(pub){
+    if(role==='leader'&&local&&local.events){DATA=local;USING_LOCAL=true}else{DATA=pub;USING_LOCAL=false}
+    cb();
+  }
+  try{
+    fetch('/events/events.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){done(j&&j.events?j:clone(PUBLISHED))})
+      .catch(function(){done(clone(PUBLISHED))});
+  }catch(e){done(clone(PUBLISHED))}
+}
+function saveLocal(){DATA.updated=new Date().toISOString().slice(0,10);if(lsSet(LS.edits,JSON.stringify(DATA))){USING_LOCAL=true}else{toast('Could not save on this device. Download the events file instead.')}}
+
+/* ============ HELPERS ============ */
+var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pd(d){var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function ymd(dt){return dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2)}
+function longDate(d){var x=pd(d);return DOWL[x.getDay()]+', '+MONL[x.getMonth()]+' '+x.getDate()}
+function t12(t){if(!t)return'';var p=t.split(':'),h=+p[0],m=p[1];return((h%12)||12)+':'+m+' '+(h<12?'AM':'PM')}
+function whenText(e){
+  if(e.end_date&&e.end_date!==e.date)return'Now through '+longDate(e.end_date);
+  return longDate(e.date);
+}
+function timeHTML(e){
+  if(e.status==='cancelled')return'—';
+  if(e.end_date&&e.end_date!==e.date&&!e.start)return'Any time before the deadline';
+  if(!e.start)return'<span class="tbd">TBD</span>';
+  return esc(t12(e.start))+(e.end?' – '+esc(t12(e.end)):' <span class="note">(end time TBD)</span>');
+}
+function mapsG(q){return'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+function mapsA(q){return'https://maps.apple.com/?q='+encodeURIComponent(q)}
+function mapsEmbed(q){return'https://maps.google.com/maps?q='+encodeURIComponent(q)+'&output=embed'}
+/* Arizona = UTC-7 all year (no daylight saving) */
+function utcStamp(date,time){var p=date.split('-'),t=time.split(':');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[0]+7,+t[1]));return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function dStamp(date){return date.replace(/-/g,'')}
+function nextDay(date){var x=pd(date);x.setDate(x.getDate()+1);return ymd(x)}
+function addMin(time,mins){var t=time.split(':');var m=(+t[0])*60+(+t[1])+mins;return('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2)}
+function calRange(e){
+  if(e.start){var end=e.end||addMin(e.start,90);return{timed:true,s:utcStamp(e.date,e.start),e:utcStamp(e.date,end)}}
+  /* multi-day drives go in as a single all-day deadline reminder */
+  var day=e.end_date?e.end_date:e.date;
+  return{timed:false,s:dStamp(day),e:dStamp(nextDay(day))};
+}
+function calTitle(e){return(e.end_date&&!e.start?'Deadline: ':'')+'Pack 101: '+e.title}
+function calDesc(e){
+  var lines=[e.summary];
+  if(!e.start&&!e.end_date)lines.push('Time: TBD — check with your Den Leader.');
+  if(e.start&&!e.end)lines.push('End time TBD.');
+  if(e.heads_up)lines.push('Heads up: '+e.heads_up);
+  (e.details||[]).forEach(function(d){lines.push('• '+d)});
+  if(e.bring&&e.bring.length)lines.push('Bring: '+e.bring.join('; '));
+  return lines.join('\n');
+}
+function gcalLink(e){
+  var r=calRange(e);
+  return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(calTitle(e))+
+    '&dates='+r.s+'/'+r.e+'&ctz=America/Phoenix&details='+encodeURIComponent(calDesc(e))+
+    '&location='+encodeURIComponent(e.address?(e.place+', '+e.address):e.place);
+}
+function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function fold(l){var out='';while(l.length>74){out+=l.slice(0,74)+'\r\n ';l=l.slice(74)}return out+l}
+function icsFor(list){
+  var now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wolfpack 101//Holiday Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Pack 101 Holiday Events'];
+  list.forEach(function(e){
+    if(e.status==='cancelled')return;
+    var r=calRange(e);
+    L.push('BEGIN:VEVENT','UID:'+e.id+'@azscouts101.com','DTSTAMP:'+now);
+    if(r.timed){L.push('DTSTART:'+r.s,'DTEND:'+r.e)}else{L.push('DTSTART;VALUE=DATE:'+r.s,'DTEND;VALUE=DATE:'+r.e)}
+    L.push('SUMMARY:'+icsEsc(calTitle(e)));
+    if(e.place||e.address)L.push('LOCATION:'+icsEsc(e.address?(e.place+', '+e.address):e.place));
+    L.push('DESCRIPTION:'+icsEsc(calDesc(e)),'END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.map(fold).join('\r\n')+'\r\n';
+}
+function saveFile(name,text,type){
+  try{
+    var blob=new Blob([text],{type:type});var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},1500);
+  }catch(e){toast('Download did not start on this device.')}
+}
+function downloadICS(id){
+  var list=id?DATA.events.filter(function(e){return e.id===id}):DATA.events;
+  saveFile(id?(id+'.ics'):'Pack 101 Holiday Events.ics',icsFor(list),'text/calendar;charset=utf-8');
+}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},3200)}
+
+/* ============ RENDER ============ */
+function sorted(){return DATA.events.slice().sort(function(a,b){return(a.end_date||a.date)<(b.end_date||b.date)?-1:1})}
+function render(){
+  document.body.classList.toggle('leader',role==='leader');
+  document.getElementById('modePill').textContent=role==='leader'?'Leader Edit Mode':'Family View';
+  var b=document.getElementById('localBanner');
+  if(role==='leader'&&USING_LOCAL){b.style.display='block';b.innerHTML='✏️ You are looking at <b>your edits on this device</b> (saved '+esc(DATA.updated||'')+'). Families still see the published calendar until the events file is uploaded.'}
+  else b.style.display='none';
+  renderNav();renderCal();renderList();
+}
+function renderNav(){
+  var h='<a href="#calendar">📅 Calendar</a>';
+  sorted().forEach(function(e){var x=pd(e.end_date||e.date);h+='<a href="#ev-'+esc(e.id)+'">'+esc(e.emoji||'📌')+' '+MON[x.getMonth()]+' '+x.getDate()+'</a>'});
+  if(role==='leader')h='<a href="#leaderTools">📋 Tools</a>'+h;
+  document.getElementById('jumpNav').innerHTML=h;
+}
+function renderCal(){
+  var g='';DOW.forEach(function(d){g+='<div class="dow">'+d+'</div>'});
+  var first=new Date(2026,11,1),start=new Date(first);start.setDate(1-first.getDay());
+  var todayS=ymd(new Date());
+  var byDay={};
+  DATA.events.forEach(function(e){var k=e.end_date||e.date;(byDay[k]=byDay[k]||[]).push(e)});
+  for(var i=0;i<42;i++){
+    var d=new Date(start);d.setDate(start.getDate()+i);var k=ymd(d);
+    if(i>=35&&d.getMonth()!==11)break;
+    var ev=byDay[k],cls='day'+(d.getMonth()!==11?' out':'')+(ev?' has':'')+(k===todayS?' today':'');
+    if(ev&&d.getMonth()!==11)cls=cls.replace(' out','');
+    var inner=d.getDate()+(ev?'<span class="em">'+ev.map(function(x){return esc(x.emoji||'📌')}).join('')+'</span>':'');
+    g+=ev?'<a class="'+cls+'" href="#ev-'+esc(ev[0].id)+'" aria-label="'+esc(ev.map(function(x){return x.title}).join(', '))+'">'+inner+'</a>':'<div class="'+cls+'">'+inner+'</div>';
+  }
+  document.getElementById('calGrid').innerHTML=g;
+  document.getElementById('calLegend').innerHTML=sorted().map(function(e){var x=pd(e.end_date||e.date);return'<span>'+esc(e.emoji||'📌')+' '+MON[x.getMonth()]+' '+x.getDate()+(e.end_date?' (deadline)':'')+' · '+esc(e.title)+'</span>'}).join('');
+}
+function li(arr){return arr&&arr.length?'<ul>'+arr.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':''}
+function renderList(){
+  var h='';
+  sorted().forEach(function(e){
+    var c=e.status==='cancelled';
+    h+='<article class="ev'+(c?' cancel':'')+'" id="ev-'+esc(e.id)+'">';
+    h+='<div class="ev-date">'+esc(whenText(e))+(c?' • No meeting':'')+'</div>';
+    h+='<h3>'+esc(e.emoji||'📌')+' '+esc(e.title)+'</h3>';
+    if(e.summary)h+='<p>'+esc(e.summary)+'</p>';
+    if(!c){
+      h+='<dl class="facts"><dt>When</dt><dd>'+esc(whenText(e))+'</dd><dt>Time</dt><dd>'+timeHTML(e)+'</dd>';
+      if(e.place)h+='<dt>Where</dt><dd>'+esc(e.place)+'</dd>';
+      if(e.address)h+='<dt>Address</dt><dd>'+esc(e.address)+'</dd>';
+      if(e.cost)h+='<dt>Cost</dt><dd>'+esc(e.cost)+'</dd>';
+      h+='</dl>';
+    }
+    if(e.heads_up)h+='<div class="heads">⚠️ '+esc(e.heads_up)+'</div>';
+    if(e.details&&e.details.length)h+='<h4>Details</h4>'+li(e.details);
+    if(e.bring&&e.bring.length)h+='<h4>'+(e.id.indexOf('drive')>-1||/drive/i.test(e.title)?'What to donate':'What to bring')+'</h4>'+li(e.bring);
+    h+='<div class="acts">';
+    if(!c){
+      h+='<button class="act primary" onclick="downloadICS(\''+esc(e.id)+'\')">📥 Add to my calendar</button>';
+      h+='<a class="act" href="'+esc(gcalLink(e))+'" target="_blank" rel="noopener">📆 Google Calendar</a>';
+    }
+    if(e.map_query||e.address){
+      var q=e.map_query||e.address;
+      h+='<a class="act" href="'+esc(mapsG(q))+'" target="_blank" rel="noopener">🗺️ Google Maps</a>';
+      h+='<a class="act" href="'+esc(mapsA(q))+'" target="_blank" rel="noopener">🧭 Apple Maps</a>';
+      h+='<button class="act" onclick="toggleMap(\''+esc(e.id)+'\')">📍 Show map here</button>';
+    }
+    h+='<button class="act lead-only" onclick="toggleEdit(\''+esc(e.id)+'\')">✏️ Edit</button>';
+    h+='</div>';
+    if(e.map_query||e.address)h+='<div class="mapwrap" id="map-'+esc(e.id)+'" data-q="'+esc(e.map_query||e.address)+'"></div>';
+    if(e.sources&&e.sources.length)h+='<div class="src">Checked: '+e.sources.map(esc).join(' • ')+'</div>';
+    if(role==='leader')h+=editForm(e);
+    h+='</article>';
+  });
+  document.getElementById('eventList').innerHTML=h;
+}
+function toggleMap(id){
+  var w=document.getElementById('map-'+id);if(!w)return;
+  if(!w.firstChild)w.innerHTML='<iframe loading="lazy" title="Map" referrerpolicy="no-referrer-when-downgrade" src="'+esc(mapsEmbed(w.getAttribute('data-q')))+'"></iframe>';
+  w.classList.toggle('open');
+}
+
+/* ============ LEADER EDITING ============ */
+function editForm(e){
+  function f(lbl,name,val,type){return'<label>'+lbl+'</label><input name="'+name+'" type="'+(type||'text')+'" value="'+esc(val||'')+'">'}
+  function ta(lbl,name,arr){return'<label>'+lbl+' (one per line)</label><textarea name="'+name+'">'+esc((arr||[]).join('\n'))+'</textarea>'}
+  return'<form class="edit-form" id="edit-'+esc(e.id)+'" onsubmit="return saveEdit(event,\''+esc(e.id)+'\')">'+
+    '<div class="row2"><div>'+f('Emoji','emoji',e.emoji)+'</div><div><label>Status</label><select name="status"><option value="on"'+(e.status!=='cancelled'?' selected':'')+'>On</option><option value="cancelled"'+(e.status==='cancelled'?' selected':'')+'>No meeting / cancelled</option></select></div></div>'+
+    f('Title','title',e.title)+
+    '<div class="row2"><div>'+f('Date','date',e.date,'date')+'</div><div>'+f('Through date (drives only)','end_date',e.end_date,'date')+'</div></div>'+
+    '<div class="row2"><div>'+f('Start time (blank = TBD)','start',e.start,'time')+'</div><div>'+f('End time (blank = TBD)','end',e.end,'time')+'</div></div>'+
+    f('Place name','place',e.place)+f('Street address','address',e.address)+f('Map search (blank = use address)','map_query',e.map_query)+
+    f('Cost','cost',e.cost)+
+    '<label>Summary</label><textarea name="summary">'+esc(e.summary)+'</textarea>'+
+    '<label>Heads up (red box)</label><textarea name="heads_up">'+esc(e.heads_up)+'</textarea>'+
+    ta('Details','details',e.details)+ta('What to bring / donate','bring',e.bring)+
+    '<p class="note" style="margin-top:8px">Families can see everything here. Leave out names, phone numbers and home addresses.</p>'+
+    '<div class="acts"><button class="act primary" type="submit">💾 Save</button><button class="act" type="button" onclick="toggleEdit(\''+esc(e.id)+'\')">Cancel</button><button class="act" type="button" style="border-color:var(--red);color:#E74C3C" onclick="delEvent(\''+esc(e.id)+'\')">🗑️ Delete</button></div>'+
+    '</form>';
+}
+function toggleEdit(id){var f=document.getElementById('edit-'+id);if(f)f.classList.toggle('open')}
+function lines(s){return String(s||'').split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean)}
+function saveEdit(ev,id){
+  ev.preventDefault();var f=ev.target,e=DATA.events.filter(function(x){return x.id===id})[0];if(!e)return false;
+  ['emoji','status','title','date','end_date','start','end','place','address','map_query','cost','summary','heads_up'].forEach(function(k){e[k]=(f.elements[k].value||'').trim()});
+  e.details=lines(f.elements.details.value);e.bring=lines(f.elements.bring.value);
+  if(!e.title||!/^\d{4}-\d{2}-\d{2}$/.test(e.date)){toast('Every event needs a title and a date.');return false}
+  e.sources=[];saveLocal();render();toast('Saved on this device.');
+  setTimeout(function(){var a=document.getElementById('ev-'+id);if(a)a.scrollIntoView()},50);
+  return false;
+}
+function addEvent(){
+  var id='ev-'+Date.now().toString(36);
+  DATA.events.push({id:id,emoji:'📌',title:'New event',date:'2026-12-21',end_date:'',start:'',end:'',status:'on',place:'',address:'',map_query:'',cost:'',summary:'',details:[],bring:[],heads_up:'',sources:[]});
+  saveLocal();render();setTimeout(function(){toggleEdit(id);var a=document.getElementById('ev-'+id);if(a)a.scrollIntoView()},50);
+}
+function delEvent(id){
+  if(!confirm('Delete this event from your copy of the calendar?'))return;
+  DATA.events=DATA.events.filter(function(e){return e.id!==id});saveLocal();render();toast('Deleted on this device.');
+}
+function downloadJSON(){saveFile('events.json',JSON.stringify(DATA,null,2),'application/json')}
+function resetLocal(){
+  if(!confirm('Throw out your edits on this device and go back to the published calendar?'))return;
+  lsDel(LS.edits);loadData(render);toast('Back to the published calendar.');
+}
+document.getElementById('importFile').addEventListener('change',function(){
+  var file=this.files&&this.files[0];if(!file)return;var rd=new FileReader();
+  rd.onload=function(){try{var j=JSON.parse(rd.result);if(!j.events||!j.events.length)throw 0;DATA=j;saveLocal();render();toast('Events file loaded.')}catch(e){toast('That file is not a Pack 101 events file.')}};
+  rd.readAsText(file);this.value='';
+});
+
+/* ============ START ============ */
+function openApp(){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('app').style.display='block';
+  loadData(render);
+}
+if(role)openApp();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "updated": "2026-11-30",
+  "events": [
+    {
+      "id": "no-meeting-1130",
+      "emoji": "🦃",
+      "title": "No Meeting — Thanksgiving Week",
+      "date": "2026-11-30",
+      "end_date": "",
+      "start": "",
+      "end": "",
+      "status": "cancelled",
+      "place": "",
+      "address": "",
+      "map_query": "",
+      "cost": "",
+      "summary": "No den meeting Monday, November 30. Enjoy the holiday week with your family.",
+      "details": [],
+      "bring": [],
+      "heads_up": "",
+      "sources": []
+    },
+    {
+      "id": "agritopia-lights-1207",
+      "emoji": "✨",
+      "title": "Agritopia Christmas Lights Hike & Scavenger Hunt",
+      "date": "2026-12-07",
+      "end_date": "",
+      "start": "",
+      "end": "",
+      "status": "on",
+      "place": "Agritopia neighborhood (near Higley Rd & Ray Rd)",
+      "address": "3000 E Ray Rd, Gilbert, AZ 85296",
+      "map_query": "The Farm at Agritopia, 3000 E Ray Rd, Gilbert, AZ 85296",
+      "cost": "Free to walk and view the lights",
+      "summary": "Evening walk through Agritopia's holiday lights with a scavenger hunt along the way.",
+      "details": [
+        "Meeting spot: TBD. The address is The Farm at Agritopia, a landmark for the neighborhood.",
+        "Start time: TBD.",
+        "Agritopia is a neighborhood. Stay on sidewalks, keep voices low, and stay with your adult."
+      ],
+      "bring": [
+        "Flashlight or headlamp",
+        "Water bottle",
+        "Comfortable walking shoes",
+        "Light jacket",
+        "Pencil for the scavenger hunt"
+      ],
+      "heads_up": "",
+      "sources": [
+        "Address: Phoenix New Times listing for The Farm at Agritopia (checked Nov 30, 2026)"
+      ]
+    },
+    {
+      "id": "fmsc-bear-1212",
+      "emoji": "🍚",
+      "title": "Feed My Starving Children — Bear Den PM Shift",
+      "date": "2026-12-12",
+      "end_date": "",
+      "start": "",
+      "end": "",
+      "status": "on",
+      "place": "Feed My Starving Children (FMSC) Tempe",
+      "address": "1100 W Grove Pkwy, Ste 101, Tempe, AZ 85283",
+      "map_query": "Feed My Starving Children, 1100 W Grove Pkwy Ste 101, Tempe, AZ 85283",
+      "cost": "No cost listed by FMSC",
+      "summary": "Bear den afternoon packing shift. We pack meals that FMSC ships to kids around the world. Shifts run about 2 hours.",
+      "details": [
+        "Shift time: TBD (PM shift).",
+        "No one under 5 in the packing area. Every scout comes with an adult.",
+        "FMSC asks for 1 adult for every 3 scouts in grades 3 to 6.",
+        "Take off all jewelry before packing (FMSC gives you a bag). Hairnets are provided."
+      ],
+      "bring": [
+        "Closed-toe shoes",
+        "Hair tie for long hair",
+        "Leave jewelry at home",
+        "Water bottle for before and after"
+      ],
+      "heads_up": "",
+      "sources": [
+        "fmsc.org Tempe location page and volunteering policies (checked Nov 30, 2026)"
+      ]
+    },
+    {
+      "id": "christmas-angel-1214",
+      "emoji": "👼",
+      "title": "Christmas Angel Group Shopping",
+      "date": "2026-12-14",
+      "end_date": "",
+      "start": "18:30",
+      "end": "",
+      "status": "on",
+      "place": "SanTan Village — Angel Tree between Puppies N' Love and Vans",
+      "address": "2218 E Williams Field Rd, Gilbert, AZ 85295",
+      "map_query": "SanTan Village, 2218 E Williams Field Rd, Gilbert, AZ 85295",
+      "cost": "Den donation, by family. We use what we collect to pick Angel tag(s).",
+      "summary": "Part of Arizona's Family Christmas Angel with The Salvation Army. As a den we pick Angel tag(s) from the tree, split up, and buy the new clothes and toys on the list that night. The Salvation Army wraps and delivers the gifts.",
+      "details": [
+        "Meet at 6:30 PM at the Angel Tree, between Puppies N' Love and Vans. End time TBD.",
+        "Pick a tag: as a den, we grab Angel tag(s) from the tree.",
+        "Shop and return: split into groups, buy the gifts on the tag, and bring them back to the tree.",
+        "Gifts must be new."
+      ],
+      "bring": [
+        "Your family's donation",
+        "Phone to keep in touch while shopping",
+        "Reusable shopping bag"
+      ],
+      "heads_up": "The mall lists Angel Tree hours as 11 AM to 7 PM daily. Tags must be taken by Dec 21 and gifts returned to the tree by Dec 22.",
+      "sources": [
+        "SanTan Village Salvation Army Angel Tree event page (checked Nov 30, 2026)"
+      ]
+    },
+    {
+      "id": "hopi-drive-1231",
+      "emoji": "🧦",
+      "title": "Hopi Nation Clothing & Toiletries Drive",
+      "date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "start": "",
+      "end": "",
+      "status": "on",
+      "place": "Partner: Vineyard Community Church of Gilbert",
+      "address": "601 S Cooper Rd, Gilbert, AZ 85233",
+      "map_query": "Vineyard Community Church, 601 S Cooper Rd, Gilbert, AZ 85233",
+      "cost": "Donated items",
+      "summary": "We're partnering with Vineyard Community Church of Gilbert to collect donations for children and families in the Hopi Nation. All donations go to the Hopi Nation in January. Thank you for helping us make a difference and bless families in the Hopi community!",
+      "details": [
+        "Donation deadline: December 31.",
+        "Drop-off: TBD. Ask your Den Leader where to bring items."
+      ],
+      "bring": [
+        "Gently used children's clothing for elementary school-aged kids (clean, good condition, no holes or stains)",
+        "New socks and underwear (new items only, please)",
+        "New toiletries: deodorant, soap, toothpaste and toothbrushes, towels, shampoo and conditioner"
+      ],
+      "heads_up": "",
+      "sources": [
+        "Church address: devout.org and foodpantries.org listings (checked Nov 30, 2026)"
+      ]
+    }
+  ]
+}
