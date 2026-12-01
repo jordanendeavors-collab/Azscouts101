@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Wolfpack 101 | Holiday Events</title>
+<title>Bear Pack 101 | Holiday Events</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Merriweather:wght@400;700&family=Permanent+Marker&display=swap');
 :root{--gold:#D4A017;--gold-light:#F0C040;--gold-dark:#A07810;--red:#C0392B;--green:#27AE60;--brown:#5D4037;
@@ -112,7 +112,7 @@ footer a{text-decoration:none}
   <div class="gate-box">
     <img class="gate-banner" src="/img/pack101-banner.jpg" alt="Cub Scout Pack 101, Back to Basics" width="1200" height="408">
     <div class="badge" id="gateBadge" style="display:none">🎄</div>
-    <h1>WOLFPACK 101</h1>
+    <h1>BEAR PACK 101</h1>
     <h2 id="gateTitle">Holiday Events</h2>
     <div class="gate-sub">Pack 101 • Gilbert, AZ • Families Only</div>
     <form id="gateForm" autocomplete="off">
@@ -179,7 +179,7 @@ footer a{text-decoration:none}
 
   <footer>
     Pack 101 • Gilbert, AZ<br>
-    <a href="/">🐺 Back to the Adventure Hub</a><br>
+    <a href="/">🐻 Back to the Adventure Hub</a><br>
     Plans can change. Check with your Den Leader before you head out.
   </footer>
 </div>
@@ -406,7 +406,7 @@ function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;'
 function fold(l){var out='';while(l.length>74){out+=l.slice(0,74)+'\r\n ';l=l.slice(74)}return out+l}
 function icsFor(list){
   var now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wolfpack 101//Holiday Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Pack 101 Holiday Events'];
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bear Pack 101//Holiday Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Pack 101 Holiday Events'];
   list.forEach(function(e){
     if(e.status==='cancelled')return;
     var r=calRange(e);
