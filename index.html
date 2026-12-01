@@ -310,7 +310,7 @@ function doLogout(){try{localStorage.removeItem('wp101_sess')}catch(e){}location
 (function(){var s=getSess();if(s)launchApp(s.name)})();
 
 // ===== CURRENT RANK =====
-var currentRank='wolf';
+var currentRank='bear';
 
 // =========================================================
 // WOLF ADVENTURES (2nd Grade)
@@ -738,7 +738,7 @@ function expProg(){
   var b=new Blob([l.join('\n')],{type:'text/plain'}),e=document.createElement('a');e.href=URL.createObjectURL(b);e.download='wolfpack101-'+currentRank+'-progress.txt';e.click()}
 function rstProg(){var rn=currentRank.charAt(0).toUpperCase()+currentRank.slice(1);if(confirm('Reset ALL '+rn+' progress?')&&confirm('REALLY sure?')){try{localStorage.removeItem(currentRank==='wolf'?'wp101_wolf':'wp101_bear')}catch(e){}updateUI()}}
 
-function initApp(){rSafety();switchRank('wolf');ldJ()}
+function initApp(){rSafety();switchRank('bear');ldJ()}
 </script>
 </body>
 </html>
