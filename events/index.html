@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Wolfpack 101 | Holiday Events</title>
+<title>Troop 101 | Holiday Events</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Merriweather:wght@400;700&family=Permanent+Marker&display=swap');
 :root{--gold:#D4A017;--gold-light:#F0C040;--gold-dark:#A07810;--red:#C0392B;--green:#27AE60;--brown:#5D4037;
@@ -112,9 +112,9 @@ footer a{text-decoration:none}
   <div class="gate-box">
     <img class="gate-banner" src="/img/pack101-banner.jpg" alt="Cub Scout Pack 101, Back to Basics" width="1200" height="408">
     <div class="badge" id="gateBadge" style="display:none">🎄</div>
-    <h1>WOLFPACK 101</h1>
+    <h1>TROOP 101</h1>
     <h2 id="gateTitle">Holiday Events</h2>
-    <div class="gate-sub">Pack 101 • Gilbert, AZ • Families Only</div>
+    <div class="gate-sub">Troop 101 • Gilbert, AZ • Families Only</div>
     <form id="gateForm" autocomplete="off">
       <label for="gatePass" id="gateLabel">Family Passcode</label>
       <input type="password" id="gatePass" placeholder="Enter passcode..." required>
@@ -135,7 +135,7 @@ footer a{text-decoration:none}
     <div class="badge" style="width:70px;height:70px;font-size:34px;margin-bottom:8px">🎄</div>
     <h1>HOLIDAY TRAIL</h1>
     <div class="sub">Rest of 2026 • Events &amp; Calendar</div>
-    <div class="pack">Pack 101 • Gilbert, AZ</div>
+    <div class="pack">Troop 101 • Gilbert, AZ</div>
     <div class="mode-pill" id="modePill">Family View</div>
   </header>
 
@@ -178,8 +178,9 @@ footer a{text-decoration:none}
   </main>
 
   <footer>
-    Pack 101 • Gilbert, AZ<br>
-    <a href="/">🐺 Back to the Adventure Hub</a><br>
+    Troop 101 • Gilbert, AZ<br>
+    <a href="/">⚜️ Back to the Adventure Hub</a><br>
+    <a href="https://wolfpack101.com" target="_blank" rel="noopener">Compass Adventure</a> • <a href="https://scoutpack101az.com" target="_blank" rel="noopener">Campout Sites</a> • <a href="https://scouts101.com" target="_blank" rel="noopener">Camp Geronimo</a><br>
     Plans can change. Check with your Den Leader before you head out.
   </footer>
 </div>
@@ -386,7 +387,7 @@ function calRange(e){
   var day=e.end_date?e.end_date:e.date;
   return{timed:false,s:dStamp(day),e:dStamp(nextDay(day))};
 }
-function calTitle(e){return(e.end_date&&!e.start?'Deadline: ':'')+'Pack 101: '+e.title}
+function calTitle(e){return(e.end_date&&!e.start?'Deadline: ':'')+'Troop 101: '+e.title}
 function calDesc(e){
   var lines=[e.summary];
   if(!e.start&&!e.end_date)lines.push('Time: TBD — check with your Den Leader.');
@@ -406,7 +407,7 @@ function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;'
 function fold(l){var out='';while(l.length>74){out+=l.slice(0,74)+'\r\n ';l=l.slice(74)}return out+l}
 function icsFor(list){
   var now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wolfpack 101//Holiday Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Pack 101 Holiday Events'];
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Troop 101//Holiday Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Troop 101 Holiday Events'];
   list.forEach(function(e){
     if(e.status==='cancelled')return;
     var r=calRange(e);
@@ -428,7 +429,7 @@ function saveFile(name,text,type){
 }
 function downloadICS(id){
   var list=id?DATA.events.filter(function(e){return e.id===id}):DATA.events;
-  saveFile(id?(id+'.ics'):'Pack 101 Holiday Events.ics',icsFor(list),'text/calendar;charset=utf-8');
+  saveFile(id?(id+'.ics'):'Troop 101 Holiday Events.ics',icsFor(list),'text/calendar;charset=utf-8');
 }
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},3200)}
 
@@ -555,7 +556,7 @@ function resetLocal(){
 }
 document.getElementById('importFile').addEventListener('change',function(){
   var file=this.files&&this.files[0];if(!file)return;var rd=new FileReader();
-  rd.onload=function(){try{var j=JSON.parse(rd.result);if(!j.events||!j.events.length)throw 0;DATA=j;saveLocal();render();toast('Events file loaded.')}catch(e){toast('That file is not a Pack 101 events file.')}};
+  rd.onload=function(){try{var j=JSON.parse(rd.result);if(!j.events||!j.events.length)throw 0;DATA=j;saveLocal();render();toast('Events file loaded.')}catch(e){toast('That file is not a Troop 101 events file.')}};
   rd.readAsText(file);this.value='';
 });
 

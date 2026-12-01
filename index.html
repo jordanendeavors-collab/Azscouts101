@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Wolfpack 101 | Cub Scout Adventure Hub</title>
+<title>Troop 101 | Cub Scout Adventure Hub</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Merriweather:wght@400;700&family=Permanent+Marker&display=swap');
 :root{--gold:#D4A017;--gold-light:#F0C040;--gold-dark:#A07810;--navy:#1A2332;--navy-light:#243044;--red:#C0392B;--green:#27AE60;--brown:#5D4037;--cream:#FFF8E7;--wolf-blue:#2E86C1;--wolf-blue-light:#5DADE2}
@@ -154,29 +154,31 @@ body{font-family:'Merriweather',Georgia,serif;background:var(--navy);color:var(-
 <div id="loginScreen">
   <div class="login-box">
     <img class="login-banner" src="/img/pack101-banner.jpg" alt="Cub Scout Pack 101, Back to Basics" width="1200" height="408">
-    <h1>WOLFPACK 101</h1>
+    <h1>TROOP 101</h1>
     <h2>Adventure Hub</h2>
-    <div class="login-sub">Pack 101 • Gilbert, AZ • Authorized Access</div>
+    <div class="login-sub">Troop 101 • Gilbert, AZ • Authorized Access</div>
     <form id="loginForm">
       <div class="login-field"><label>Scout Name</label><input type="text" id="loginUser" placeholder="Enter your name..." autocomplete="off" required></div>
       <div class="login-field"><label>Pack Password</label><input type="password" id="loginPass" placeholder="Enter pack password..." autocomplete="off" required>
         <button type="button" class="pw-toggle" id="pwTog">👁️</button></div>
-      <button type="submit" class="login-btn">ENTER THE DEN 🐺</button>
+      <button type="submit" class="login-btn">ENTER THE DEN ⚜️</button>
     </form>
     <div class="login-error" id="loginError"></div>
-    <div class="login-foot">Protected by the Wolfpack 🐺</div>
+    <div class="login-foot">Protected by Troop 101 ⚜️</div>
     <div class="login-link"><a href="https://wolfpack101.com" target="_blank">🧭 Launch Compass Adventure</a></div>
     <div class="login-link"><a href="/events/">🎄 Holiday Events Calendar</a></div>
+    <div class="login-link"><a href="https://scoutpack101az.com" target="_blank">⛺ Campout Sites</a></div>
+    <div class="login-link"><a href="https://scouts101.com" target="_blank">🏕️ Camp Geronimo Field App</a></div>
   </div>
 </div>
 
 <!-- ===== MAIN APP ===== -->
 <div id="appWrapper">
   <div class="hero">
-    <div class="hero-badge">🐺</div>
-    <h1>WOLFPACK 101</h1>
+    <div class="hero-badge">⚜️</div>
+    <h1>TROOP 101</h1>
     <h2>Cub Scout Adventure Hub</h2>
-    <div class="pack-info">Pack 101 • Gilbert, AZ</div>
+    <div class="pack-info">Troop 101 • Gilbert, AZ</div>
     <div class="welcome-user" id="welcomeUser"></div>
   </div>
 
@@ -237,7 +239,7 @@ body{font-family:'Merriweather',Georgia,serif;background:var(--navy);color:var(-
 
   <!-- FUN ZONE TAB -->
   <div class="tab-panel" id="tab-funzone">
-    <div class="section-title">🎉 Wolfpack Fun Zone</div>
+    <div class="section-title">🎉 Troop 101 Fun Zone</div>
     <div class="jb"><div class="jq" id="jQ"></div><button class="jrb" id="jBtn" onclick="rvJ()">REVEAL ANSWER!</button><div class="ja" id="jA"></div></div>
     <div class="fc" onclick="sM('trivia')"><div class="fe">🧠</div><h4>Scout Trivia</h4></div>
     <div class="fc" onclick="sM('song')"><div class="fe">🔥</div><h4>Campfire Song</h4></div>
@@ -245,6 +247,8 @@ body{font-family:'Merriweather',Georgia,serif;background:var(--navy);color:var(-
     <div class="fc" onclick="sM('nature')"><div class="fe">🦎</div><h4>AZ Nature Fact</h4></div>
     <div class="fc" onclick="location.href='/events/'"><div class="fe">🎄</div><h4>Holiday Events</h4></div>
     <div class="fc" onclick="window.open('https://wolfpack101.com','_blank')"><div class="fe">🧭</div><h4>Compass Adventure</h4></div>
+    <div class="fc" onclick="window.open('https://scoutpack101az.com','_blank')"><div class="fe">⛺</div><h4>Campout Sites</h4></div>
+    <div class="fc" onclick="window.open('https://scouts101.com','_blank')"><div class="fe">🏕️</div><h4>Camp Geronimo</h4></div>
   </div>
 
   <!-- LEADER TAB -->
@@ -258,20 +262,20 @@ body{font-family:'Merriweather',Georgia,serif;background:var(--navy);color:var(-
       <button class="lb" onclick="window.open('https://www.scouting.org/health-and-safety/gss/toc/','_blank')">🔗 Guide to Safe Scouting</button>
     </div>
     <div class="ls"><h4>Completed Adventures</h4><div id="cLog" style="font-size:.78em;color:rgba(255,248,231,0.6)">Loading...</div></div>
-    <div class="ls"><h4>Pack 101 Sites</h4>
+    <div class="ls"><h4>Troop 101 Sites</h4>
       <button class="lb" onclick="location.href='/events/'">🎄 Holiday Events (families)</button>
       <button class="lb" onclick="location.href='/events/leader/'">📋 Holiday Events (leader edit)</button>
-      <button class="lb" onclick="window.open('https://wolfpack101.com','_blank')">🧭 wolfpack101.com</button>
-      <button class="lb" onclick="window.open('https://scouts101.com','_blank')">🏠 scouts101.com</button>
-      <button class="lb" onclick="window.open('https://scoutpack101az.com','_blank')">📦 scoutpack101az.com</button>
-      <button class="lb" onclick="window.open('https://azscouts101.com','_blank')">🌵 azscouts101.com</button>
+      <button class="lb" onclick="window.open('https://wolfpack101.com','_blank')">🧭 Compass Adventure (wolfpack101.com)</button>
+      <button class="lb" onclick="window.open('https://scouts101.com','_blank')">🏕️ Camp Geronimo Field App (scouts101.com)</button>
+      <button class="lb" onclick="window.open('https://scoutpack101az.com','_blank')">⛺ Campout Sites (scoutpack101az.com)</button>
+      <button class="lb" onclick="window.open('https://azscouts101.com','_blank')">🌵 Adventure Hub (azscouts101.com)</button>
     </div>
     <div class="ls"><h4>Session</h4><button class="lb dng" onclick="doLogout()">🔒 Logout</button></div>
   </div>
 
   <!-- BELTS TAB -->
   <div class="tab-panel" id="tab-belts">
-    <div class="section-title">🥋 Wolfpack Belt System</div>
+    <div class="section-title">🥋 Troop 101 Belt System</div>
     <p style="font-size:.8em;color:rgba(255,248,231,0.6);margin-bottom:14px">Earn belts as you complete adventures!</p>
     <div id="bD"></div>
     <div class="section-title" style="margin-top:20px">🏆 Achievements</div>
@@ -282,7 +286,7 @@ body{font-family:'Merriweather',Georgia,serif;background:var(--navy);color:var(-
   <div class="mo" id="modO"><div class="mb"><h3 id="mT"></h3><div id="mB"></div><button class="mc" onclick="cM()">GOT IT!</button></div></div>
 
   <!-- FOOTER -->
-  <div class="footer"><p>Wolfpack 101 • Pack 101 Gilbert, AZ<br><a href="https://wolfpack101.com">wolfpack101.com</a> • <a href="https://scouts101.com">scouts101.com</a><br>Built with ❤️ for Cub Scouts • Stay on trails • Bring water • Buddy system</p></div>
+  <div class="footer"><p>Troop 101 • Gilbert, AZ<br><a href="/events/">Holiday Events</a> • <a href="https://wolfpack101.com">Compass Adventure</a> • <a href="https://scoutpack101az.com">Campout Sites</a> • <a href="https://scouts101.com">Camp Geronimo</a><br>Built with ❤️ for Cub Scouts • Stay on trails • Bring water • Buddy system</p></div>
 </div>
 
 <script>
@@ -391,7 +395,7 @@ fun:'Bury plastic dinos in a sandbox or sand bucket — give Scouts brushes and 
 {id:'w_finding',name:'Finding Your Way',icon:'🧭',type:'Elective • Navigation',
 desc:'Maps and compass basics! Locate your home, draw a map, find cardinal directions.',
 reqs:['Using a map, locate where you live','Draw a map for a friend to locate your home or school — create a key','Find N, E, S, W and the compass rose on a map','Find N, E, S, W using a compass','Practice using both a map and a compass'],
-fun:'Our Wolfpack 101 Compass Adventure at the Riparian Preserve covers this and then some! Launch it at wolfpack101.com!'},
+fun:'Our Troop 101 Compass Adventure at the Riparian Preserve covers this and then some! Launch it at wolfpack101.com!'},
 
 {id:'w_germs',name:'Germs Alive!',icon:'🦠',type:'Elective • Health',
 desc:'Handwashing science! Germ games, sneeze demos, mucus experiments, and mold cultures.',
@@ -411,7 +415,7 @@ fun:'Build a simple water filter with a plastic bottle, sand, gravel, and cotton
 {id:'w_paws_skill',name:'Paws of Skill',icon:'⚽',type:'Elective • Fitness',
 desc:'Sports skills! Throwing, catching, kicking, and game time.',
 reqs:['Talk about the importance of good sportsmanship','Demonstrate good sportsmanship during a game','Demonstrate three athletic skills (throwing, catching, kicking, etc.)','Play a sport with your den or family'],
-fun:'Set up a mini Wolfpack Olympics with stations — each sport gets a "gold medal" sticker!'},
+fun:'Set up a mini Troop 101 Olympics with stations — each sport gets a "gold medal" sticker!'},
 
 {id:'w_pedal',name:'Pedal With the Pack',icon:'🚲',type:'Elective • Safety',
 desc:'Bike safety! Helmet fitting, hand signals, safety check, and a ride.',
@@ -452,7 +456,7 @@ fun:'Do a "Scout Law relay" — each Scout runs to a card, reads a point of the 
 {id:'b_fur',name:'Fur, Feathers, and Ferns',icon:'🦅',type:'Required • Outdoors',
 desc:'Explore nature! Identify animals & plants, learn about habitats, and observe wildlife.',
 reqs:['While hiking or walking, identify 6 different animals through sight, sound, or tracks','Identify 2 ways animals can be helpful to their environment','Identify 2 different birds by sight or sound','Identify 2 different insects or spiders','Identify 2 different plants, fungi, or lichens'],
-fun:'Riparian Preserve has 300+ bird species — bring binoculars and a field guide. Whoever IDs the most species gets a Wolfpack nature patch!'},
+fun:'Riparian Preserve has 300+ bird species — bring binoculars and a field guide. Whoever IDs the most species gets a Troop 101 nature patch!'},
 
 {id:'b_grin',name:'Bear Claws',icon:'🐻',type:'Required • Personal Fitness',
 desc:'Physical fitness challenges! Stretching, exercises, and active games.',
@@ -575,7 +579,7 @@ var TRIVIA=[
 {q:"What does 'Akela' mean in Cub Scouts?",a:"The good leader — from Rudyard Kipling's The Jungle Book"}
 ];
 var SONGS=["🎵 <b>Baby Shark (Scout Edition)</b><br>Going camping, doo doo doo doo doo doo<br>Set the tent up, doo doo doo doo doo doo<br>Start the campfire, doo doo doo doo doo doo<br>Roast the marshmallows!","🎵 <b>Repeat After Me</b><br>I said a BOOM CHICKA-BOOM!<br>(I said a BOOM CHICKA-BOOM!)<br>I said a BOOM CHICKA-ROCKA CHICKA-ROCKA CHICKA-BOOM!<br>(Repeat!) Try it sloooow... Try it FAST!","🎵 <b>The Grand Old Duke of York</b><br>Oh, the grand old Duke of York<br>He had ten thousand men<br>He marched them up to the top of the hill<br>And he marched them down again!"];
-var CHEERS=["📢 <b>The Wolfpack Howl</b><br>Leader: 'What does the Wolfpack say?'<br>Den: 'AWOOOOO!' (3 times, getting louder!)","📢 <b>Fireworks Cheer</b><br>Shhhhh... (wiggle fingers up) BOOM! (clap and spread hands wide) Aaaahhhh! (look amazed)","📢 <b>The One-Oh-One Cheer</b><br>Leader: 'What pack are we?'<br>Den: 'ONE-OH-ONE!' (3 times, louder each time!)"];
+var CHEERS=["📢 <b>The Troop 101 Roar</b><br>Leader: 'What does Troop 101 say?'<br>Den: 'ROOOOAR!' (3 times, getting louder!)","📢 <b>Fireworks Cheer</b><br>Shhhhh... (wiggle fingers up) BOOM! (clap and spread hands wide) Aaaahhhh! (look amazed)","📢 <b>The One-Oh-One Cheer</b><br>Leader: 'What pack are we?'<br>Den: 'ONE-OH-ONE!' (3 times, louder each time!)"];
 var NFACTS=[
 "🦎 Gilbert's Riparian Preserve has over 300 species of birds — one of the best birding spots in Arizona!",
 "🌵 A Saguaro cactus can live 200 years and doesn't grow its first arm until it's about 75 years old!",
@@ -654,7 +658,7 @@ function switchRank(rank){
 // ===== RENDER =====
 function rAdvs(){var A=getADV();rL('rA',A.required);rL('eA',A.elective);rL('sA',A.special)}
 function rL(c,as){document.getElementById(c).innerHTML=as.map(function(a){var d=isD(a),s=gs(currentRank),x=s[a.id]||{},dc=a.reqs.filter(function(_,i){return x[i]}).length;
-return '<div class="ac'+(d?' done':'')+'" id="c-'+a.id+'"><div class="ah" onclick="tE(\''+a.id+'\')"><div class="ai">'+a.icon+'</div><div class="af"><div class="an">'+a.name+'</div><div class="at">'+a.type+' • '+dc+'/'+a.reqs.length+'</div></div><div class="ack" onclick="event.stopPropagation();mD(\''+a.id+'\')">'+(d?'✓':'')+'</div><div class="achev">▼</div></div><div class="ab"><div class="ad">'+a.desc+'</div><ul class="rl">'+a.reqs.map(function(r,i){var ch=x[i];return '<li class="ri"><div class="rc'+(ch?' ck':'')+'" onclick="tR(\''+a.id+'\','+i+')">'+(ch?'✓':'')+'</div><span class="rt'+(ch?' dn':'')+'">'+r+'</span></li>'}).join('')+'</ul>'+(a.fun?'<div class="fi"><h4>💡 Wolfpack Ideas</h4><p>'+a.fun+'</p></div>':'')+'</div></div>'}).join('')}
+return '<div class="ac'+(d?' done':'')+'" id="c-'+a.id+'"><div class="ah" onclick="tE(\''+a.id+'\')"><div class="ai">'+a.icon+'</div><div class="af"><div class="an">'+a.name+'</div><div class="at">'+a.type+' • '+dc+'/'+a.reqs.length+'</div></div><div class="ack" onclick="event.stopPropagation();mD(\''+a.id+'\')">'+(d?'✓':'')+'</div><div class="achev">▼</div></div><div class="ab"><div class="ad">'+a.desc+'</div><ul class="rl">'+a.reqs.map(function(r,i){var ch=x[i];return '<li class="ri"><div class="rc'+(ch?' ck':'')+'" onclick="tR(\''+a.id+'\','+i+')">'+(ch?'✓':'')+'</div><span class="rt'+(ch?' dn':'')+'">'+r+'</span></li>'}).join('')+'</ul>'+(a.fun?'<div class="fi"><h4>💡 Troop 101 Ideas</h4><p>'+a.fun+'</p></div>':'')+'</div></div>'}).join('')}
 
 function rSafety(){document.getElementById('safeC').innerHTML=SAFETY.map(function(s){return '<div class="sc"><h4>🔴 '+s.t+'</h4><p>'+s.d+'</p><a class="sl" href="'+s.l+'" target="_blank">Full Guidelines →</a></div>'}).join('')}
 
@@ -733,9 +737,9 @@ function cM(){document.getElementById('modO').classList.remove('open')}
 function expProg(){
   var A=getADV(),s=gs(currentRank);
   var rn=currentRank.toUpperCase();
-  var l=['WOLFPACK 101 — '+rn+' RANK PROGRESS','Pack 101 • Gilbert, AZ','========================================',''];
+  var l=['TROOP 101 — '+rn+' RANK PROGRESS','Troop 101 • Gilbert, AZ','========================================',''];
   [].concat(A.required,A.elective,A.special).forEach(function(a){var x=s[a.id]||{},d=a.reqs.filter(function(_,i){return x[i]}).length;l.push((d===a.reqs.length?'✅':'⬜')+' '+a.name+' ('+d+'/'+a.reqs.length+')');a.reqs.forEach(function(r,i){l.push('  '+(x[i]?'☑':'☐')+' '+r)});l.push('')});
-  var b=new Blob([l.join('\n')],{type:'text/plain'}),e=document.createElement('a');e.href=URL.createObjectURL(b);e.download='wolfpack101-'+currentRank+'-progress.txt';e.click()}
+  var b=new Blob([l.join('\n')],{type:'text/plain'}),e=document.createElement('a');e.href=URL.createObjectURL(b);e.download='troop101-'+currentRank+'-progress.txt';e.click()}
 function rstProg(){var rn=currentRank.charAt(0).toUpperCase()+currentRank.slice(1);if(confirm('Reset ALL '+rn+' progress?')&&confirm('REALLY sure?')){try{localStorage.removeItem(currentRank==='wolf'?'wp101_wolf':'wp101_bear')}catch(e){}updateUI()}}
 
 function initApp(){rSafety();switchRank('bear');ldJ()}
